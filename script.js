@@ -47,6 +47,8 @@ buttons.forEach((btn) => {
   });
 });
 
+// this is for connecting the keyboard keys to the calculator 
+
 document.addEventListener("keydown", (even) => {
   const key = even.key;
   if (!isNaN(key)) handleInput(key);
