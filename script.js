@@ -6,33 +6,37 @@ function handleInput(value) {
     input.value = "";
     return;
   }
-
   if (value === "DEL") {
     input.value = input.value.slice(0, -1);
     return;
   }
-
   if (value === "=") {
     try {
       input.value = eval(input.value);
+      return;
     } catch {
       input.value = "Error";
+      return;
     }
-    return;
   }
 
-  const parts = input.value.split(/[\+\-\*\/]/);
-  const currentNumber = parts[parts.length - 1];
-
+  let parts = input.value.split(/[\+\-\*\/]/);
+  let currentNumber = parts[parts.length - 1];
   if (value === "." && currentNumber.includes(".")) return;
 
-  const lastChar = input.value.slice(-1);
+  let lastChar = input.value.slice(-1);
   if ("+-*/".includes(lastChar) && "+-*/".includes(value)) {
     input.value = input.value.slice(0, -1) + value;
     return;
   }
-
   input.value += value;
+}
+function buttonEffect(btn) {
+  btn.style.opacity = "0.7";
+
+  setTimeout(() => {
+    btn.style.opacity = "1";
+  }, 200);
 }
 
 buttons.forEach((btn) => {
@@ -51,6 +55,12 @@ buttons.forEach((btn) => {
 
 document.addEventListener("keydown", (even) => {
   const key = even.key;
+
+  const button = [...buttons].find((btn) => btn.textContent === key);
+
+  if (button) {
+    buttonEffect(button);
+  }
   if (!isNaN(key)) handleInput(key);
   else if (key === ".") handleInput(".");
   else if (key === "+") handleInput("+");
